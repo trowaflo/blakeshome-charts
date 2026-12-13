@@ -82,6 +82,7 @@ helm upgrade --install \
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Set Pod affinity rules |
 | config | string | Omitted for brevity. See [values.yaml](./values.yaml). | frigate configuration - see [Docs](https://docs.frigate.video/configuration/index) for more info |
+| controller.kind | string | `"Deployment"` | Workload controller, Deployment or StatefulSet. A StatefulSet deletes a pod rejected at admission (e.g. device plugin not yet registered after a node reboot) and recreates it, where a ReplicaSet leaves the Failed pod behind. Both use the same PVCs, Service and pod labels. |
 | coral.enabled | bool | `false` | enables the use of a Coral device |
 | coral.hostPath | string | `"/dev/bus/usb"` | path on the host to which to mount the Coral device |
 | env | object | `{}` | additional ENV variables to set. Prefix with FRIGATE_ to target Frigate configuration values |
@@ -131,6 +132,6 @@ helm upgrade --install \
 | service.port | int | `5000` | Port the Service should communicate on |
 | service.type | string | `"ClusterIP"` | Type of Service to use |
 | shmSize | string | `"1Gi"` | amount of shared memory to use for caching |
-| strategyType | string | `"Recreate"` | upgrade strategy type (e.g. Recreate or RollingUpdate) |
+| strategyType | string | `"Recreate"` | upgrade strategy type (e.g. Recreate or RollingUpdate), Deployment only |
 | tolerations | list | `[]` | Node toleration configuration |
 | dnsConfig | object | `{}` | Pod's DNS Config |

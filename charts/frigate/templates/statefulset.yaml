@@ -1,0 +1,21 @@
+{{- if eq .Values.controller.kind "StatefulSet" }}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ include "frigate.fullname" . }}
+  labels:
+{{ include "frigate.labels" . | indent 4 }}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  serviceName: {{ include "frigate.fullname" . }}
+  {{- /* Pod frigate-0 is deleted before its replacement exists, as with Recreate. */}}
+  updateStrategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "frigate.name" . }}
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+{{- include "frigate.podTemplate" . }}
+{{- end }}

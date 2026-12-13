@@ -2,7 +2,14 @@
 # This is a YAML-formatted file.
 # Declare variables to be passed into your templates.
 
-# -- upgrade strategy type (e.g. Recreate or RollingUpdate)
+controller:
+  # -- Workload controller, Deployment or StatefulSet. A StatefulSet deletes a pod
+  # rejected at admission (e.g. device plugin not yet registered after a node
+  # reboot) and recreates it, where a ReplicaSet leaves the Failed pod behind.
+  # Both use the same PVCs, Service and pod labels.
+  kind: Deployment
+
+# -- upgrade strategy type (e.g. Recreate or RollingUpdate), Deployment only
 strategyType: Recreate
 
 image:
