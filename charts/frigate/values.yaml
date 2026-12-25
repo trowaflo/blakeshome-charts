@@ -275,6 +275,9 @@ podSecurityContext: {}
   # fsGroup: 1000
   # privileged: true
 
+# -- PriorityClass of the Pod
+priorityClassName: ""
+
 # -- Node Selector configuration
 nodeSelector: {}
 
